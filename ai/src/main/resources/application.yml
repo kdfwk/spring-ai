@@ -1,0 +1,50 @@
+# 敏感信息请用环境变量或本地 application-local.yml（已加入 .gitignore），勿提交密钥到 GitHub。
+app:
+  cors:
+    origin-patterns: ${CORS_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*,https://*.vercel.app,https://*.netlify.app}
+
+spring:
+  application:
+    name: ai
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.ollama.autoconfigure.OllamaEmbeddingAutoConfiguration  #禁用 Ollama 的 Embedding，避免冲突
+  ai:
+    # Ollama 配置（本地模型）
+    ollama:
+      chat:
+        model: qwen3.5:4b
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      embedding:
+        enabled: false  # 禁用 Ollama 的 Embedding，避免冲突
+    
+    # OpenAI 配置（阿里云百炼 DashScope）
+    openai:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      api-key: ${DASHSCOPE_API_KEY}  # 使用环境变量 DASHSCOPE_API_KEY
+      chat:
+        options:
+          model: qwen-max-latest  # 阿里云百炼模型
+          temperature: 0.8  # 模型温度，值越大输出越随机
+      embedding:
+        options:
+          model: text-embedding-v4
+    
+    # Chroma 向量数据库配置
+    vectorstore:
+      chroma:
+        client:
+          host: ${CHROMA_HOST:http://localhost}
+          port: ${CHROMA_PORT:8000}
+        initialize-schema: true
+        collection-name: course_documents
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:znkf}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:}
+logging:
+  level:
+    org.springframework.ai: debug
+    com.example.ai: debug

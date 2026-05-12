@@ -1,0 +1,14 @@
+# Workspace-level (root may have its own .idea)
+/.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# 环境变量与密钥（示例文件 *.example 可提交）
+.env
+.env.*
+!.env.example
+
+# 根目录 PDF（论文等）不纳入版本库
+/*.pdf

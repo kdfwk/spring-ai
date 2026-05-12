@@ -1,0 +1,11 @@
+# 复制为 application-local.yml 后按需修改（application-local.yml 已在 .gitignore 中）
+# 启动时增加: --spring.profiles.active=local,default
+# 或在 IDE 里 Active profiles 填: local,default
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:mysql://localhost:3306/znkf?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: your-mysql-password
