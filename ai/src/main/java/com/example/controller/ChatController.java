@@ -27,7 +27,7 @@ public class ChatController {
                              @RequestParam(value = "files",required = false)List<MultipartFile> files) {
 
         chatHistoryRepository.save("chat", chatId);
-        if (files == null && files.isEmpty()) {
+        if (files == null || files.isEmpty()) {
             return chatClient.prompt()
                     .user(prompt)
                     .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, chatId))
